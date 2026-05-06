@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REGISTRO LXVII — Comisiones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:      #050C18;
+  --navy-2:    #0A1628;
+  --navy-3:    #0F2040;
+  --navy-4:    #162B55;
+  --blue:      #1A5FC8;
+  --blue-light:#2E7BF0;
+  --blue-glow: rgba(30,95,200,0.25);
+  --gold:      #C8A84B;
+  --gold-light:#E0C06A;
+  --gold-dark: #9A7A28;
+  --gold-glow: rgba(200,168,75,0.18);
+  --white:     #F0F4FF;
+  --white-2:   #C8D4EE;
+  --white-3:   #8899BB;
+  --border:    rgba(200,168,75,0.15);
+  --border-2:  rgba(200,168,75,0.08);
+  --ing-color: #2ECC8F;
+  --egr-color: #E85858;
+  --font:      'Syne', sans-serif;
+  --mono:      'IBM Plex Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background: var(--navy);
+  color: var(--white);
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(26,95,200,0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 90% 80%, rgba(200,168,75,0.06) 0%, transparent 60%);
+}
+
+.app { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+
+/* ── HEADER ── */
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1.5rem; padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap; gap: 12px;
+}
+.header-brand { display: flex; align-items: center; gap: 12px; }
+.brand-icon {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--blue), var(--navy-4));
+  border: 1px solid var(--gold-dark);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.brand-title { font-size: 17px; font-weight: 700; letter-spacing: .04em; color: var(--white); }
+.brand-sub { font-size: 11px; color: var(--gold); font-family: var(--mono); letter-spacing: .06em; }
+
+.status-pill {
+  display: flex; align-items: center; gap: 7px;
+  background: var(--navy-2); border: 1px solid var(--border);
+  padding: 5px 12px; border-radius: 99px; font-size: 11px;
+  font-family: var(--mono); color: var(--white-3);
+  transition: all .3s;
+}
+.status-pill.online  { border-color: rgba(46,204,143,0.35); color: #2ECC8F; }
+.status-pill.offline { border-color: rgba(232,88,88,0.35);  color: var(--egr-color); }
+.sdot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.sdot.pulse { animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.4;} }
+
+.header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ── BUTTONS ── */
+.btn {
+  background: var(--navy-2); border: 1px solid var(--border);
+  padding: 7px 14px; border-radius: 8px; font-size: 12px; font-family: var(--font);
+  cursor: pointer; color: var(--white-2); display: inline-flex; align-items: center; gap: 6px;
+  transition: all .15s; letter-spacing: .02em;
+}
+.btn:hover { background: var(--navy-3); border-color: var(--gold-dark); color: var(--gold-light); }
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  border: none; color: var(--navy); font-weight: 600;
+  padding: 9px 20px; border-radius: 8px; font-size: 13px; font-family: var(--font);
+  cursor: pointer; width: 100%; margin-top: 8px; letter-spacing: .03em;
+  transition: all .15s; display: flex; align-items: center; justify-content: center; gap: 7px;
+  box-shadow: 0 4px 16px var(--gold-glow);
+}
+.btn-gold:hover { opacity: .9; box-shadow: 0 6px 24px var(--gold-glow); transform: translateY(-1px); }
+.btn-gold:disabled { opacity: .6; transform: none; cursor: not-allowed; }
+
+/* ── TABS ── */
+.tabs {
+  display: flex; gap: 2px; margin-bottom: 1.5rem;
+  background: var(--navy-2); border: 1px solid var(--border-2);
+  padding: 4px; border-radius: 12px; width: fit-content; flex-wrap: wrap;
+}
+.tab {
+  padding: 7px 16px; font-size: 12px; font-family: var(--font); letter-spacing: .04em;
+  cursor: pointer; border: none; background: none; color: var(--white-3);
+  border-radius: 8px; transition: all .15s; font-weight: 500;
+}
+.tab.active { background: var(--navy-4); color: var(--gold-light); border: 1px solid var(--border); }
+.tab:hover:not(.active) { color: var(--white); background: rgba(255,255,255,.04); }
+
+.section { display: none; }
+.section.active { display: block; }
+
+/* ── METRICS ── */
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 10px; margin-bottom: 1.5rem; }
+.metric {
+  background: var(--navy-2); border: 1px solid var(--border-2);
+  border-radius: 12px; padding: 14px 16px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.metric:hover { border-color: var(--border); box-shadow: 0 4px 20px rgba(0,0,0,.3); }
+.metric-label { font-size: 10px; color: var(--white-3); margin-bottom: 5px; letter-spacing: .08em; text-transform: uppercase; }
+.metric-value { font-size: 20px; font-weight: 700; font-family: var(--mono); }
+.metric-sub { font-size: 10px; color: var(--white-3); margin-top: 4px; font-family: var(--mono); }
+.metric.total { border-color: var(--gold-dark); background: linear-gradient(135deg, var(--navy-2), rgba(200,168,75,0.06)); }
+.metric.total .metric-value { color: var(--gold-light); }
+.saldo-pos { color: var(--ing-color); }
+.saldo-neg { color: var(--egr-color); }
+
+/* ── CARD ── */
+.card {
+  background: var(--navy-2); border: 1px solid var(--border-2);
+  border-radius: 14px; padding: 1.25rem; margin-bottom: 1rem;
+}
+.card-title { font-size: 13px; font-weight: 600; letter-spacing: .05em; color: var(--white-2); margin-bottom: 14px; text-transform: uppercase; }
+
+/* ── FORM ── */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.form-grid.four { grid-template-columns: 1fr 1fr 1fr 1fr; }
+label { font-size: 11px; color: var(--white-3); display: block; margin-bottom: 5px; letter-spacing: .06em; text-transform: uppercase; }
+input, select, textarea {
+  width: 100%; font-size: 13px; font-family: var(--font);
+  background: var(--navy-3); border: 1px solid rgba(200,168,75,0.12);
+  color: var(--white); border-radius: 8px; padding: 8px 11px;
+  outline: none; transition: border-color .15s;
+}
+input:focus, select:focus { border-color: var(--gold-dark); box-shadow: 0 0 0 3px var(--gold-glow); }
+select option { background: var(--navy-3); }
+
+/* ── TABLE ── */
+.table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border-2); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
+th {
+  text-align: left; font-size: 10px; font-weight: 600; color: var(--gold);
+  padding: 10px 10px; border-bottom: 1px solid var(--border-2);
+  text-transform: uppercase; letter-spacing: .08em; background: rgba(200,168,75,0.04);
+  white-space: nowrap;
+}
+td {
+  padding: 9px 10px; border-bottom: 1px solid var(--border-2);
+  color: var(--white-2); vertical-align: middle;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(26,95,200,0.08); }
+
+/* ── BADGES ── */
+.badge {
+  display: inline-block; font-size: 10px; padding: 3px 8px;
+  border-radius: 99px; font-weight: 600; white-space: nowrap;
+  letter-spacing: .04em; font-family: var(--mono);
+}
+.badge-ingreso { background: rgba(46,204,143,0.15); color: var(--ing-color); border: 1px solid rgba(46,204,143,0.25); }
+.badge-egreso  { background: rgba(232,88,88,0.15); color: var(--egr-color); border: 1px solid rgba(232,88,88,0.25); }
+.com-a { background: rgba(46,123,240,0.15); color: #7AAFFF; border: 1px solid rgba(46,123,240,0.3); }
+.com-b { background: rgba(127,119,221,0.15); color: #B8B4FF; border: 1px solid rgba(127,119,221,0.3); }
+.com-c { background: rgba(29,158,117,0.15); color: #5DDDB8; border: 1px solid rgba(29,158,117,0.3); }
+.com-d { background: rgba(200,168,75,0.15); color: var(--gold-light); border: 1px solid rgba(200,168,75,0.3); }
+
+/* ── TIMESTAMP ── */
+.timestamp {
+  font-family: var(--mono); font-size: 10px; color: var(--white-3);
+  display: flex; flex-direction: column; gap: 1px;
+}
+.timestamp .date { color: var(--white-3); }
+.timestamp .time { color: var(--gold-dark); font-weight: 500; }
+
+/* ── FILTER BAR ── */
+.filter-bar { display: flex; gap: 8px; margin-bottom: 1rem; flex-wrap: wrap; align-items: flex-end; }
+.filter-bar select, .filter-bar input { max-width: 145px; font-size: 12px; }
+
+/* ── RESUMEN ── */
+.month-card {
+  background: var(--navy-2); border: 1px solid var(--border-2);
+  border-radius: 14px; padding: 1.1rem 1.3rem; margin-bottom: .8rem;
+  transition: border-color .2s;
+}
+.month-card:hover { border-color: var(--border); }
+.month-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: .8rem; }
+.month-name { font-size: 14px; font-weight: 600; color: var(--white); }
+.month-saldo { font-size: 13px; font-family: var(--mono); }
+.month-com-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 0; border-bottom: 1px solid var(--border-2); font-size: 12px;
+}
+.month-com-row:last-child { border-bottom: none; }
+
+/* ── CHART ── */
+.chart-wrap { position: relative; width: 100%; height: 240px; }
+.chart-wrap.tall { height: 300px; }
+.grafico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* ── MODALS ── */
+.modal-bg {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,.7); backdrop-filter: blur(4px);
+  z-index: 100; align-items: center; justify-content: center;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  background: var(--navy-2); border: 1px solid var(--border);
+  border-radius: 16px; padding: 1.5rem; width: 100%; max-width: 480px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.6);
+  animation: modalIn .2s ease-out;
+}
+@keyframes modalIn { from{opacity:0;transform:scale(.96) translateY(10px);} to{opacity:1;transform:none;} }
+.modal h3 { font-size: 15px; font-weight: 600; margin-bottom: 1rem; color: var(--white); letter-spacing: .04em; }
+.modal-actions { display: flex; gap: 8px; margin-top: 1rem; justify-content: flex-end; }
+
+.share-box {
+  background: var(--navy-3); border: 1px solid var(--border-2);
+  border-radius: 8px; padding: 10px 12px; font-size: 11px; font-family: var(--mono);
+  color: var(--gold); word-break: break-all; margin-bottom: 12px;
+}
+
+/* ── ACTION BTNS ── */
+.action-btn {
+  background: none; border: none; cursor: pointer; padding: 4px 6px;
+  border-radius: 6px; font-size: 13px; color: var(--white-3); transition: all .1s;
+}
+.action-btn:hover { background: var(--navy-3); color: var(--white); }
+
+/* ── TOAST ── */
+#toast {
+  position: fixed; bottom: 20px; right: 20px; z-index: 999;
+  background: var(--navy-3); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 16px;
+  font-size: 12px; color: var(--white); font-family: var(--mono);
+  box-shadow: 0 8px 30px rgba(0,0,0,.5);
+  transform: translateY(80px); opacity: 0;
+  transition: all .3s ease;
+  display: flex; align-items: center; gap: 8px;
+}
+#toast.show { transform: translateY(0); opacity: 1; }
+#toast .t-icon { font-size: 14px; }
+
+/* ── SPINNER ── */
+.spinner {
+  display: inline-block; width: 13px; height: 13px;
+  border: 2px solid rgba(200,168,75,.3); border-top-color: var(--gold);
+  border-radius: 50%; animation: spin .6s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── EMPTY ── */
+.empty { text-align: center; padding: 3rem; color: var(--white-3); font-size: 13px; }
+
+/* ── DIVIDER ── */
+.divider { height: 1px; background: var(--border-2); margin: .8rem 0; }
+
+/* ── SYNC COUNTER ── */
+.sync-info {
+  font-family: var(--mono); font-size: 10px; color: var(--white-3);
+  display: flex; align-items: center; gap: 6px; margin-top: 4px;
+}
+.sync-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--ing-color); animation: pulse 2s ease-in-out infinite; }
+
+@media (max-width: 600px) {
+  .form-grid.four { grid-template-columns: 1fr 1fr; }
+  .grafico-grid { grid-template-columns: 1fr; }
+  .header { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-brand">
+      <div class="brand-icon">📊</div>
+      <div>
+        <div class="brand-title">REGISTRO LXVII</div>
+        <div class="brand-sub">COMISIONES A · B · C · D</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+      <div class="status-pill" id="status-pill">
+        <span class="sdot" id="sdot"></span>
+        <span id="slabel">Conectando...</span>
+      </div>
+      <div class="sync-info" id="sync-info" style="display:none;">
+        <span class="sync-dot"></span>
+        <span id="sync-detail">Última sincronización: —</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn" onclick="abrirShare()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        Compartir
+      </button>
+      <button class="btn" onclick="exportarExcel()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Excel
+      </button>
+      <button class="btn" onclick="abrirEliminarRegistro()" style="border-color:rgba(232,88,88,0.3);color:#E85858;" title="Eliminar un registro específico">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+        Eliminar registro
+      </button>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('movimientos')">Movimientos</button>
+    <button class="tab" onclick="showTab('resumen')">Resumen mensual</button>
+    <button class="tab" onclick="showTab('graficos')">Gráficos</button>
+  </div>
+
+  <!-- MOVIMIENTOS -->
+  <div id="tab-movimientos" class="section active">
+    <div class="metrics" id="metricas-top"></div>
+
+    <div class="card">
+      <div class="card-title">Registrar movimiento</div>
+      <div class="form-grid four">
+        <div><label>Comisión</label><select id="f-com"><option value="A">Com A</option><option value="B">Com B</option><option value="C">Com C</option><option value="D">Com D</option></select></div>
+        <div><label>Tipo</label><select id="f-tipo"><option value="ingreso">Ingreso</option><option value="egreso">Egreso</option></select></div>
+        <div><label>Monto ($)</label><input type="number" id="f-monto" min="0" step="0.01" placeholder="0.00"></div>
+        <div><label>Mes</label><input type="month" id="f-mes"></div>
+      </div>
+      <div class="form-grid">
+        <div><label>Concepto</label><input type="text" id="f-concepto" placeholder="Descripción del movimiento"></div>
+        <div>
+          <label>Comprobante (Nro. o imagen)</label>
+          <input type="text" id="f-ref" placeholder="Nro. opcional" style="margin-bottom:6px;">
+          <label for="f-img" style="cursor:pointer;display:block;">
+            <div id="f-img-drop" style="border:1px dashed rgba(200,168,75,0.3);border-radius:8px;padding:8px 11px;font-size:11px;color:var(--white-3);display:flex;align-items:center;gap:8px;transition:border-color .15s;background:var(--navy-3);">
+              <span style="font-size:15px;">📎</span>
+              <span id="f-img-label">Adjuntar imagen (JPG, PNG, AVIF)</span>
+            </div>
+          </label>
+          <input type="file" id="f-img" accept=".jpg,.jpeg,.png,.avif,image/jpeg,image/png,image/avif" style="display:none;" onchange="handleImgUpload('f-img','f-img-label','f-img-preview','f-img-thumb')">
+          <div id="f-img-preview" style="display:none;margin-top:6px;position:relative;">
+            <img id="f-img-thumb" style="max-width:100%;max-height:120px;border-radius:8px;border:1px solid var(--border);">
+            <button onclick="clearImg('f-img','f-img-label','f-img-preview')" style="position:absolute;top:4px;right:4px;background:rgba(0,0,0,.7);border:none;color:var(--white);border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;">✕</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn-gold" id="btn-guardar" onclick="guardar()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Registrar movimiento
+      </button>
+    </div>
+
+    <div class="filter-bar">
+      <div><label>Comisión</label><select id="fc" onchange="renderTabla()"><option value="">Todas</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></div>
+      <div><label>Tipo</label><select id="ft" onchange="renderTabla()"><option value="">Ambos</option><option value="ingreso">Ingreso</option><option value="egreso">Egreso</option></select></div>
+      <div><label>Mes</label><input type="month" id="fm" oninput="renderTabla()"></div>
+      <div><label>Buscar</label><input type="text" id="fbuscar" placeholder="Concepto o ref..." style="max-width:160px;" oninput="renderTabla()"></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <colgroup>
+          <col style="width:120px">
+          <col style="width:75px">
+          <col style="width:75px">
+          <col>
+          <col style="width:95px">
+          <col style="width:60px">
+          <col style="width:100px">
+          <col style="width:95px">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Fecha / Hora</th>
+            <th>Comisión</th>
+            <th>Tipo</th>
+            <th>Concepto</th>
+            <th>Referencia</th>
+            <th style="text-align:center">Img</th>
+            <th style="text-align:right">Monto</th>
+            <th style="text-align:center">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- RESUMEN -->
+  <div id="tab-resumen" class="section">
+    <div id="resumen-container"></div>
+  </div>
+
+  <!-- GRÁFICOS -->
+  <div id="tab-graficos" class="section">
+    <div style="margin-bottom:1rem;display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;">
+      <div><label>Filtrar mes:</label><select id="sel-mes-g" onchange="renderGraficos()"></select></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Ingresos por comisión — evolución mensual</div>
+      <div class="chart-wrap tall"><canvas id="ch-lineas"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Ingresos vs egresos por comisión</div>
+      <div class="chart-wrap"><canvas id="ch-barras"></canvas></div>
+    </div>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--gold);margin-bottom:10px;text-transform:uppercase;">Ingresos individuales</div>
+    <div class="grafico-grid">
+      <div class="card" style="padding:.9rem 1rem;">
+        <span class="badge com-a" style="margin-bottom:10px;display:inline-block;">COM A</span>
+        <div style="position:relative;height:150px;"><canvas id="ch-a"></canvas></div>
+      </div>
+      <div class="card" style="padding:.9rem 1rem;">
+        <span class="badge com-b" style="margin-bottom:10px;display:inline-block;">COM B</span>
+        <div style="position:relative;height:150px;"><canvas id="ch-b"></canvas></div>
+      </div>
+      <div class="card" style="padding:.9rem 1rem;">
+        <span class="badge com-c" style="margin-bottom:10px;display:inline-block;">COM C</span>
+        <div style="position:relative;height:150px;"><canvas id="ch-c"></canvas></div>
+      </div>
+      <div class="card" style="padding:.9rem 1rem;">
+        <span class="badge com-d" style="margin-bottom:10px;display:inline-block;">COM D</span>
+        <div style="position:relative;height:150px;"><canvas id="ch-d"></canvas></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:.5rem;">
+      <div class="card-title">Saldo neto total</div>
+      <div class="chart-wrap"><canvas id="ch-total"></canvas></div>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<!-- FOOTER -->
+<div style="text-align:center;padding:1.5rem 1rem 2rem;border-top:1px solid rgba(200,168,75,0.1);margin-top:1rem;">
+  <span style="font-size:11px;font-family:'IBM Plex Mono',monospace;color:#8899BB;letter-spacing:.08em;">
+    Creado por el Cdte de III año Medina Esteban — DEC
+  </span>
+</div>
+
+<!-- TOAST -->
+<div id="toast"><span class="t-icon" id="t-icon">✅</span><span id="t-msg">Guardado</span></div>
+
+<!-- MODAL EDITAR -->
+<div class="modal-bg" id="modal-edit">
+  <div class="modal">
+    <h3>✏️ Editar movimiento</h3>
+    <div class="form-grid"><div><label>Comisión</label><select id="e-com"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></div><div><label>Tipo</label><select id="e-tipo"><option value="ingreso">Ingreso</option><option value="egreso">Egreso</option></select></div></div>
+    <div class="form-grid"><div><label>Monto ($)</label><input type="number" id="e-monto" min="0" step="0.01"></div><div><label>Mes</label><input type="month" id="e-mes"></div></div>
+    <div class="form-grid"><div><label>Concepto</label><input type="text" id="e-concepto"></div><div><label>Comprobante (Nro.)</label><input type="text" id="e-ref"></div></div>
+    <div style="margin-top:8px;">
+      <label>Imagen de comprobante</label>
+      <label for="e-img" style="cursor:pointer;display:block;">
+        <div id="e-img-drop" style="border:1px dashed rgba(200,168,75,0.3);border-radius:8px;padding:8px 11px;font-size:11px;color:var(--white-3);display:flex;align-items:center;gap:8px;background:var(--navy-3);">
+          <span style="font-size:15px;">📎</span>
+          <span id="e-img-label">Adjuntar imagen (JPG, PNG, AVIF)</span>
+        </div>
+      </label>
+      <input type="file" id="e-img" accept=".jpg,.jpeg,.png,.avif,image/jpeg,image/png,image/avif" style="display:none;" onchange="handleImgUpload('e-img','e-img-label','e-img-preview','e-img-thumb')">
+      <div id="e-img-preview" style="display:none;margin-top:6px;position:relative;">
+        <img id="e-img-thumb" style="max-width:100%;max-height:120px;border-radius:8px;border:1px solid var(--border);">
+        <button onclick="clearImg('e-img','e-img-label','e-img-preview')" style="position:absolute;top:4px;right:4px;background:rgba(0,0,0,.7);border:none;color:var(--white);border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;">✕</button>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="cerrarModal()">Cancelar</button>
+      <button class="btn-gold" style="width:auto;padding:8px 20px;margin:0;" onclick="guardarEdicion()">Guardar cambios</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ELIMINAR REGISTRO -->
+<div class="modal-bg" id="modal-eliminar">
+  <div class="modal" style="max-width:520px;">
+    <h3>🗑️ Eliminar registro</h3>
+    <p style="font-size:12px;color:var(--white-3);margin-bottom:12px;">Seleccioná el registro que deseas eliminar.</p>
+    <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+      <select id="del-com" onchange="renderListaEliminar()" style="max-width:110px;font-size:12px;"><option value="">Todas</option><option value="A">Com A</option><option value="B">Com B</option><option value="C">Com C</option><option value="D">Com D</option></select>
+      <input type="text" id="del-buscar" oninput="renderListaEliminar()" placeholder="Buscar concepto..." style="font-size:12px;max-width:180px;">
+    </div>
+    <div id="del-lista" style="max-height:320px;overflow-y:auto;border:1px solid var(--border-2);border-radius:10px;"></div>
+    <div class="modal-actions">
+      <button class="btn" onclick="cerrarModal()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL VER IMAGEN -->
+<div class="modal-bg" id="modal-img">
+  <div class="modal" style="max-width:600px;text-align:center;">
+    <h3>🖼️ Comprobante adjunto</h3>
+    <img id="modal-img-src" style="max-width:100%;max-height:70vh;border-radius:10px;border:1px solid var(--border);margin-bottom:12px;">
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+      <a id="modal-img-dl" download="comprobante.jpg" class="btn">⬇️ Descargar</a>
+      <button class="btn" onclick="document.getElementById('modal-img').classList.remove('open')">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL SHARE -->
+<div class="modal-bg" id="modal-share">
+  <div class="modal">
+    <h3>🔗 Compartir base de datos</h3>
+    <p style="font-size:12px;color:var(--white-3);margin-bottom:14px;">Cualquiera con este link puede ver y cargar datos en tiempo real desde cualquier dispositivo.</p>
+    <div class="share-box" id="share-url-box">Generando link...</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn" onclick="copiarLink()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Copiar link
+      </button>
+      <button class="btn" onclick="document.getElementById('modal-share').classList.remove('open')">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const FIREBASE_URL = 'https://comisiones-contable-default-rtdb.firebaseio.com';
+const mesNombres = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const CC = {
+  A:{badge:'com-a', line:'#2E7BF0', fill:'rgba(46,123,240,0.12)'},
+  B:{badge:'com-b', line:'#9B94FF', fill:'rgba(155,148,255,0.12)'},
+  C:{badge:'com-c', line:'#1D9E75', fill:'rgba(29,158,117,0.12)'},
+  D:{badge:'com-d', line:'#C8A84B', fill:'rgba(200,168,75,0.12)'}
+};
+
+let _store = [];
+let _editId = null;
+let _charts = {};
+let _dbKey = '';
+let _polling = null;
+
+/* ── FORMAT ── */
+function fmt(n){ return '$'+Number(n).toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function getMesActual(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); }
+
+/* ── TIMESTAMP DETAIL ── */
+function getNowTimestamp(){
+  const now = new Date();
+  const date = now.toLocaleDateString('es-AR', {day:'2-digit',month:'2-digit',year:'numeric'});
+  const time = now.toLocaleTimeString('es-AR', {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  return { date, time, iso: now.toISOString(), ts: now.getTime() };
+}
+function formatTimestamp(mov){
+  if(mov.registradoEn){
+    const d = new Date(mov.registradoEn);
+    const date = d.toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'2-digit'});
+    const time = d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    return `<div class="timestamp"><span class="date">${date}</span><span class="time">${time}</span></div>`;
+  }
+  return `<div class="timestamp"><span class="date">${mov.fecha||'—'}</span><span class="time" style="opacity:.5">sin hora</span></div>`;
+}
+
+document.getElementById('f-mes').value = getMesActual();
+
+/* ── STATUS ── */
+function setStatus(online, label){
+  const pill = document.getElementById('status-pill');
+  const dot  = document.getElementById('sdot');
+  pill.className = 'status-pill ' + (online ? 'online' : 'offline');
+  dot.className  = 'sdot' + (online ? ' pulse' : '');
+  document.getElementById('slabel').textContent = label;
+}
+function setSyncInfo(show, text){
+  const el = document.getElementById('sync-info');
+  el.style.display = show ? 'flex' : 'none';
+  if(text) document.getElementById('sync-detail').textContent = text;
+}
+
+/* ── TOAST ── */
+function toast(msg, icon='✅', duration=3000){
+  const el = document.getElementById('toast');
+  document.getElementById('t-icon').textContent = icon;
+  document.getElementById('t-msg').textContent = msg;
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'), duration);
+}
+
+/* ── DB KEY ── */
+function getDbKey(){
+  let k = localStorage.getItem('contable_dbkey');
+  if(!k){ k='db_'+Math.random().toString(36).slice(2,10)+Date.now().toString(36); localStorage.setItem('contable_dbkey',k); }
+  const hash = window.location.hash.replace('#','');
+  if(hash && hash.startsWith('db_')){ k=hash; localStorage.setItem('contable_dbkey',k); }
+  return k;
+}
+
+/* ── FIREBASE ── */
+async function fbGet(){
+  try{
+    const r = await fetch(`${FIREBASE_URL}/${_dbKey}.json`);
+    if(!r.ok) throw new Error('net');
+    const d = await r.json();
+    return d ? Object.values(d) : [];
+  }catch(e){ return null; }
+}
+async function fbSet(mov){
+  try{
+    await fetch(`${FIREBASE_URL}/${_dbKey}/${mov.id}.json`,{method:'PUT',body:JSON.stringify(mov)});
+    return true;
+  }catch(e){ return false; }
+}
+async function fbDel(id){
+  try{
+    await fetch(`${FIREBASE_URL}/${_dbKey}/${id}.json`,{method:'DELETE'});
+    return true;
+  }catch(e){ return false; }
+}
+
+/* ── SYNC ── */
+async function sync(){
+  const data = await fbGet();
+  const now = getNowTimestamp();
+  if(data===null){
+    setStatus(false,'Sin conexión — datos locales');
+    setSyncInfo(false);
+    cargarLocal(); return;
+  }
+  _store = data.sort((a,b)=>b.id-a.id);
+  localStorage.setItem('contable_local', JSON.stringify(_store));
+  setStatus(true, `En línea · ${_store.length} registros`);
+  setSyncInfo(true, `Última sync: ${now.date} ${now.time}`);
+  renderAll();
+}
+
+function cargarLocal(){
+  try{ _store = JSON.parse(localStorage.getItem('contable_local')||'[]'); }catch(e){ _store=[]; }
+  renderAll();
+}
+
+function renderAll(){
+  renderMetricas(); renderTabla();
+  const tab = document.querySelector('.tab.active');
+  if(tab && tab.textContent.includes('Resumen')) renderResumen();
+  if(tab && tab.textContent.includes('Gráfico')){ poblarSel(); renderGraficos(); }
+}
+
+/* ── TABS ── */
+function showTab(t){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.onclick.toString().includes("'"+t+"'")));
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('tab-'+t).classList.add('active');
+  if(t==='resumen') renderResumen();
+  if(t==='graficos'){ poblarSel(); renderGraficos(); }
+  if(t==='movimientos'){ renderMetricas(); renderTabla(); }
+}
+
+function getMeses(){ return Array.from(new Set(_store.map(m=>m.mes))).sort(); }
+
+/* ── GUARDAR ── */
+async function guardar(){
+  const com     = document.getElementById('f-com').value;
+  const tipo    = document.getElementById('f-tipo').value;
+  const monto   = parseFloat(document.getElementById('f-monto').value);
+  const mes     = document.getElementById('f-mes').value;
+  const concepto= document.getElementById('f-concepto').value.trim();
+  const ref     = document.getElementById('f-ref').value.trim();
+  if(!monto||monto<=0){ toast('Ingresá un monto válido.','⚠️'); return; }
+  if(!mes){ toast('Seleccioná un mes.','⚠️'); return; }
+
+  const btn = document.getElementById('btn-guardar');
+  btn.innerHTML = '<span class="spinner"></span> Guardando...';
+  btn.disabled  = true;
+
+  // read image if any
+  let imgData = null;
+  const fImg = document.getElementById('f-img');
+  if(fImg.files && fImg.files[0]) imgData = await readFileAsBase64(fImg.files[0]);
+
+  const ts  = getNowTimestamp();
+  const mov = {
+    id: Date.now(),
+    com, tipo, monto, mes,
+    concepto: concepto||'—',
+    ref: ref||'—',
+    fecha: ts.date,
+    registradoEn: ts.iso,
+    hora: ts.time,
+    imgData: imgData||null
+  };
+
+  const ok = await fbSet(mov);
+  if(ok){
+    _store.unshift(mov);
+    localStorage.setItem('contable_local', JSON.stringify(_store));
+    toast(`Registrado a las ${ts.time}`, '✅');
+  } else {
+    _store.unshift(mov);
+    localStorage.setItem('contable_local', JSON.stringify(_store));
+    toast('Guardado localmente (sin conexión)', '⚡');
+  }
+
+  document.getElementById('f-monto').value    = '';
+  document.getElementById('f-concepto').value = '';
+  document.getElementById('f-ref').value      = '';
+  clearImg('f-img','f-img-label','f-img-preview');
+  btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Registrar movimiento';
+  btn.disabled  = false;
+  setStatus(ok, `En línea · ${_store.length} registros`);
+  renderMetricas(); renderTabla();
+}
+
+/* ── FILTERS ── */
+function getFiltered(){
+  const fC = document.getElementById('fc').value;
+  const fT = document.getElementById('ft').value;
+  const fM = document.getElementById('fm').value;
+  const fB = document.getElementById('fbuscar').value.toLowerCase();
+  return _store.filter(m=>
+    (!fC||m.com===fC)&&(!fT||m.tipo===fT)&&(!fM||m.mes===fM)&&
+    (!fB||(m.concepto.toLowerCase().includes(fB)||m.ref.toLowerCase().includes(fB)))
+  );
+}
+
+/* ── METRICAS ── */
+function renderMetricas(){
+  let html='', total=0;
+  ['A','B','C','D'].forEach(c=>{
+    const movs=_store.filter(m=>m.com===c);
+    const saldo=movs.reduce((a,m)=>a+(m.tipo==='ingreso'?m.monto:-m.monto),0);
+    total+=saldo;
+    html+=`<div class="metric">
+      <div class="metric-label"><span class="badge ${CC[c].badge}">COM ${c}</span></div>
+      <div class="metric-value ${saldo>=0?'saldo-pos':'saldo-neg'}">${fmt(saldo)}</div>
+      <div class="metric-sub">${movs.length} mov.</div>
+    </div>`;
+  });
+  html+=`<div class="metric total">
+    <div class="metric-label">Total general</div>
+    <div class="metric-value ${total>=0?'saldo-pos':'saldo-neg'}">${fmt(total)}</div>
+    <div class="metric-sub">4 comisiones</div>
+  </div>`;
+  document.getElementById('metricas-top').innerHTML=html;
+}
+
+/* ── TABLA ── */
+function renderTabla(){
+  const data  = getFiltered();
+  const tbody = document.getElementById('tabla-body');
+  if(!data.length){
+    tbody.innerHTML=`<tr><td colspan="8"><div class="empty">Sin movimientos. Registrá el primero arriba.</div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML=data.map(m=>`<tr>
+    <td>${formatTimestamp(m)}</td>
+    <td><span class="badge ${CC[m.com].badge}">COM ${m.com}</span></td>
+    <td><span class="badge badge-${m.tipo}">${m.tipo}</span></td>
+    <td title="${m.concepto}" style="color:var(--white);">${m.concepto}</td>
+    <td style="font-size:11px;color:var(--white-3);" title="${m.ref}">${m.ref}</td>
+    <td style="text-align:center;">${m.imgData?`<button class="action-btn" title="Ver comprobante" onclick="verImg(${m.id})">🖼️</button>`:'<span style="color:var(--white-3);font-size:11px;">—</span>'}</td>
+    <td style="text-align:right;font-weight:600;font-family:var(--mono);color:${m.tipo==='ingreso'?'var(--ing-color)':'var(--egr-color)'};">${m.tipo==='egreso'?'-':''}${fmt(m.monto)}</td>
+    <td style="text-align:center;white-space:nowrap;">
+      <button class="action-btn" title="Editar" onclick="abrirEditar(${m.id})">✏️</button>
+      <button class="action-btn" title="Copiar" onclick="copiarMov(${m.id})">📋</button>
+      <button class="action-btn" title="Eliminar" onclick="eliminar(${m.id})">🗑️</button>
+    </td>
+  </tr>`).join('');
+}
+
+/* ── EDITAR ── */
+function abrirEditar(id){
+  const m=_store.find(x=>x.id===id); if(!m)return;
+  _editId=id;
+  document.getElementById('e-com').value    = m.com;
+  document.getElementById('e-tipo').value   = m.tipo;
+  document.getElementById('e-monto').value  = m.monto;
+  document.getElementById('e-mes').value    = m.mes;
+  document.getElementById('e-concepto').value = m.concepto==='—'?'':m.concepto;
+  document.getElementById('e-ref').value    = m.ref==='—'?'':m.ref;
+  // load existing image
+  const prev=document.getElementById('e-img-preview');
+  const thumb=document.getElementById('e-img-thumb');
+  const lbl=document.getElementById('e-img-label');
+  if(m.imgData){
+    thumb.src=m.imgData; prev.style.display='block';
+    lbl.textContent='Imagen cargada — click para cambiar';
+  } else {
+    prev.style.display='none'; thumb.src='';
+    lbl.textContent='Adjuntar imagen (JPG, PNG, AVIF)';
+  }
+  document.getElementById('modal-edit').classList.add('open');
+}
+async function guardarEdicion(){
+  const m=_store.find(x=>x.id===_editId); if(!m)return;
+  const monto=parseFloat(document.getElementById('e-monto').value);
+  if(!monto||monto<=0){ toast('Monto inválido.','⚠️'); return; }
+  m.com     = document.getElementById('e-com').value;
+  m.tipo    = document.getElementById('e-tipo').value;
+  m.monto   = monto;
+  m.mes     = document.getElementById('e-mes').value;
+  m.concepto= document.getElementById('e-concepto').value.trim()||'—';
+  m.ref     = document.getElementById('e-ref').value.trim()||'—';
+  // update image if new one was selected
+  const eImg=document.getElementById('e-img');
+  if(eImg.files && eImg.files[0]){
+    m.imgData = await readFileAsBase64(eImg.files[0]);
+  } else if(document.getElementById('e-img-preview').style.display==='none'){
+    m.imgData = null;
+  }
+  const ts  = getNowTimestamp();
+  m.editadoEn = ts.iso;
+  m.editadoHora = ts.time;
+  await fbSet(m);
+  cerrarModal();
+  toast(`Editado a las ${ts.time}`, '✅');
+  renderMetricas(); renderTabla();
+}
+function cerrarModal(){
+  document.querySelectorAll('.modal-bg').forEach(m=>m.classList.remove('open'));
+  _editId=null;
+}
+
+/* ── IMAGE HELPERS ── */
+function readFileAsBase64(file){
+  return new Promise((res,rej)=>{
+    const r=new FileReader();
+    r.onload=e=>res(e.target.result);
+    r.onerror=()=>rej(new Error('read error'));
+    r.readAsDataURL(file);
+  });
+}
+function handleImgUpload(inputId, labelId, previewId, thumbId){
+  const file=document.getElementById(inputId).files[0]; if(!file)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    document.getElementById(thumbId).src=e.target.result;
+    document.getElementById(previewId).style.display='block';
+    document.getElementById(labelId).textContent=file.name;
+  };
+  r.readAsDataURL(file);
+}
+function clearImg(inputId, labelId, previewId){
+  const inp=document.getElementById(inputId);
+  inp.value='';
+  document.getElementById(previewId).style.display='none';
+  document.getElementById(labelId).textContent='Adjuntar imagen (JPG, PNG, AVIF)';
+}
+function verImg(id){
+  const m=_store.find(x=>x.id===id); if(!m||!m.imgData)return;
+  document.getElementById('modal-img-src').src=m.imgData;
+  document.getElementById('modal-img-dl').href=m.imgData;
+  document.getElementById('modal-img').classList.add('open');
+}
+
+function abrirEliminarRegistro(){
+  document.getElementById('del-com').value='';
+  document.getElementById('del-buscar').value='';
+  renderListaEliminar();
+  document.getElementById('modal-eliminar').classList.add('open');
+}
+function renderListaEliminar(){
+  const fC=document.getElementById('del-com').value;
+  const fB=document.getElementById('del-buscar').value.toLowerCase();
+  const data=_store.filter(m=>(!fC||m.com===fC)&&(!fB||(m.concepto.toLowerCase().includes(fB)||m.ref.toLowerCase().includes(fB))));
+  const lista=document.getElementById('del-lista');
+  if(!data.length){lista.innerHTML='<div class="empty" style="padding:1.5rem;">Sin registros.</div>';return;}
+  lista.innerHTML=data.map(m=>{
+    const ts=m.registradoEn?new Date(m.registradoEn).toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'2-digit'}):m.fecha||'—';
+    const hr=m.hora||'';
+    return`<div style="display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-bottom:1px solid var(--border-2);font-size:12px;gap:8px;">
+      <div style="flex:1;min-width:0;">
+        <div style="display:flex;align-items:center;gap:7px;margin-bottom:3px;">
+          <span class="badge ${CC[m.com].badge}">COM ${m.com}</span>
+          <span class="badge badge-${m.tipo}">${m.tipo}</span>
+          <span style="font-family:var(--mono);font-weight:700;color:${m.tipo==='ingreso'?'var(--ing-color)':'var(--egr-color)'};">${fmt(m.monto)}</span>
+        </div>
+        <div style="color:var(--white-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${m.concepto}</div>
+        <div style="color:var(--white-3);font-family:var(--mono);font-size:10px;margin-top:2px;">${ts} ${hr}</div>
+      </div>
+      <button onclick="eliminarDesdeModal(${m.id})" style="background:rgba(232,88,88,0.15);border:1px solid rgba(232,88,88,0.3);color:#E85858;border-radius:7px;padding:5px 10px;font-size:11px;cursor:pointer;white-space:nowrap;font-family:var(--font);">🗑️ Eliminar</button>
+    </div>`;
+  }).join('');
+}
+async function eliminarDesdeModal(id){
+  if(!confirm('¿Eliminar este movimiento?'))return;
+  await fbDel(id);
+  _store=_store.filter(m=>m.id!==id);
+  localStorage.setItem('contable_local',JSON.stringify(_store));
+  toast('Movimiento eliminado','🗑️');
+  renderListaEliminar();
+  renderMetricas(); renderTabla();
+}
+
+/* ── ELIMINAR TODO (se mantiene internamente por si se necesita) ── */
+async function eliminarTodo(){
+  if(!_store.length){ toast('No hay registros.','⚠️'); return; }
+  if(!confirm(`¿Eliminar TODOS los ${_store.length} registros?`))return;
+  for(const m of _store) await fbDel(m.id);
+  _store=[];
+  localStorage.setItem('contable_local','[]');
+  toast('Todos los registros eliminados','🗑️');
+  renderMetricas(); renderTabla();
+}
+function copiarMov(id){
+  const m=_store.find(x=>x.id===id); if(!m)return;
+  document.getElementById('f-com').value    = m.com;
+  document.getElementById('f-tipo').value   = m.tipo;
+  document.getElementById('f-monto').value  = m.monto;
+  document.getElementById('f-mes').value    = m.mes;
+  document.getElementById('f-concepto').value = m.concepto==='—'?'':m.concepto;
+  document.getElementById('f-ref').value    = m.ref==='—'?'':m.ref;
+  showTab('movimientos');
+  document.getElementById('btn-guardar').scrollIntoView({behavior:'smooth'});
+  toast('Datos copiados al formulario','📋');
+}
+async function eliminar(id){
+  if(!confirm('¿Eliminar este movimiento?'))return;
+  await fbDel(id);
+  _store=_store.filter(m=>m.id!==id);
+  localStorage.setItem('contable_local',JSON.stringify(_store));
+  toast('Movimiento eliminado','🗑️');
+  renderMetricas(); renderTabla();
+}
+
+/* ── RESUMEN ── */
+function renderResumen(){
+  const meses=getMeses();
+  const container=document.getElementById('resumen-container');
+  if(!meses.length){ container.innerHTML='<div class="empty">Sin datos todavía.</div>'; return; }
+  let html='';
+  meses.slice().reverse().forEach(mes=>{
+    const [y,m]=mes.split('-');
+    const nombre=mesNombres[parseInt(m)-1]+' '+y;
+    const movsMes=_store.filter(x=>x.mes===mes);
+    const tI=movsMes.filter(x=>x.tipo==='ingreso').reduce((a,x)=>a+x.monto,0);
+    const tE=movsMes.filter(x=>x.tipo==='egreso').reduce((a,x)=>a+x.monto,0);
+    const sd=tI-tE;
+    html+=`<div class="month-card">
+      <div class="month-card-header">
+        <span class="month-name">${nombre}</span>
+        <span class="month-saldo ${sd>=0?'saldo-pos':'saldo-neg'}" style="font-family:var(--mono);font-size:14px;font-weight:700;">Saldo: ${fmt(sd)}</span>
+      </div>`;
+    ['A','B','C','D'].forEach(c=>{
+      const cm=movsMes.filter(x=>x.com===c); if(!cm.length)return;
+      const ing=cm.filter(x=>x.tipo==='ingreso').reduce((a,x)=>a+x.monto,0);
+      const egr=cm.filter(x=>x.tipo==='egreso').reduce((a,x)=>a+x.monto,0);
+      const s=ing-egr;
+      html+=`<div class="month-com-row">
+        <span><span class="badge ${CC[c].badge}" style="margin-right:8px;">COM ${c}</span><span style="color:var(--white-3);">${cm.length} mov.</span></span>
+        <span style="display:flex;gap:16px;font-size:11px;font-family:var(--mono);">
+          <span style="color:var(--ing-color);">+${fmt(ing)}</span>
+          <span style="color:var(--egr-color);">-${fmt(egr)}</span>
+          <strong class="${s>=0?'saldo-pos':'saldo-neg'}" style="min-width:85px;text-align:right;">${fmt(s)}</strong>
+        </span>
+      </div>`;
+    });
+    html+=`<div class="divider"></div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;font-family:var(--mono);">
+        <span style="color:var(--white-3);">Total mes</span>
+        <span style="display:flex;gap:16px;">
+          <span style="color:var(--ing-color);">+${fmt(tI)}</span>
+          <span style="color:var(--egr-color);">-${fmt(tE)}</span>
+          <strong class="${sd>=0?'saldo-pos':'saldo-neg'}" style="min-width:85px;text-align:right;">${fmt(sd)}</strong>
+        </span>
+      </div>
+    </div>`;
+  });
+  container.innerHTML=html;
+}
+
+/* ── GRÁFICOS ── */
+function poblarSel(){
+  const sel=document.getElementById('sel-mes-g');
+  const v=sel.value;
+  sel.innerHTML='<option value="">Todos</option>'+getMeses().map(m=>{const[y,mo]=m.split('-');return`<option value="${m}"${m===v?' selected':''}>${mesNombres[parseInt(mo)-1]} ${y}</option>`;}).join('');
+}
+function dstr(id){ if(_charts[id]){_charts[id].destroy();delete _charts[id];} }
+
+const tC=()=>'#8899BB';
+const gC=()=>'rgba(200,168,75,0.07)';
+const axOpts=()=>({
+  x:{ticks:{color:tC(),autoSkip:true,maxRotation:40,font:{size:10,family:'IBM Plex Mono'}},grid:{display:false}},
+  y:{ticks:{color:tC(),font:{size:10,family:'IBM Plex Mono'},callback:v=>'$'+v.toLocaleString('es-AR')},grid:{color:gC()}}
+});
+
+function renderGraficos(){
+  const mesSel=document.getElementById('sel-mes-g').value;
+  const meses=getMeses();
+  const labels=meses.map(m=>{const[y,mo]=m.split('-');return mesNombres[parseInt(mo)-1].slice(0,3)+"'"+y.slice(2);});
+  const movsFiltro=mesSel?_store.filter(m=>m.mes===mesSel):_store;
+
+  const legendOpts = { labels:{color:tC(),font:{size:11,family:'IBM Plex Mono'},boxWidth:12,padding:10} };
+
+  dstr('lineas');
+  _charts['lineas']=new Chart(document.getElementById('ch-lineas').getContext('2d'),{
+    type:'line',
+    data:{labels,datasets:['A','B','C','D'].map(c=>({
+      label:'COM '+c,
+      data:meses.map(mes=>_store.filter(m=>m.mes===mes&&m.com===c&&m.tipo==='ingreso').reduce((a,m)=>a+m.monto,0)),
+      borderColor:CC[c].line, backgroundColor:CC[c].fill,
+      fill:false, tension:.35, pointRadius:4, pointBackgroundColor:CC[c].line,
+      borderDash:c==='B'?[5,3]:c==='C'?[2,2]:c==='D'?[8,4]:[]
+    }))},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:legendOpts}, scales:axOpts()}
+  });
+
+  dstr('barras');
+  _charts['barras']=new Chart(document.getElementById('ch-barras').getContext('2d'),{
+    type:'bar',
+    data:{labels:['Com A','Com B','Com C','Com D'],datasets:[
+      {label:'Ingresos',data:['A','B','C','D'].map(c=>movsFiltro.filter(m=>m.com===c&&m.tipo==='ingreso').reduce((a,m)=>a+m.monto,0)),
+       backgroundColor:[CC.A.line,CC.B.line,CC.C.line,CC.D.line],borderRadius:4},
+      {label:'Egresos',data:['A','B','C','D'].map(c=>movsFiltro.filter(m=>m.com===c&&m.tipo==='egreso').reduce((a,m)=>a+m.monto,0)),
+       backgroundColor:'#E85858',borderRadius:4}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:legendOpts},scales:axOpts()}
+  });
+
+  ['A','B','C','D'].forEach(c=>{
+    const cid='com'+c; dstr(cid);
+    _charts[cid]=new Chart(document.getElementById('ch-'+c.toLowerCase()).getContext('2d'),{
+      type:'bar',
+      data:{labels,datasets:[{label:'Ing COM '+c,
+        data:meses.map(mes=>_store.filter(m=>m.mes===mes&&m.com===c&&m.tipo==='ingreso').reduce((a,m)=>a+m.monto,0)),
+        backgroundColor:CC[c].line, borderRadius:3}]},
+      options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false}},
+        scales:{x:{ticks:{color:tC(),font:{size:9},autoSkip:true,maxRotation:45},grid:{display:false}},
+                y:{ticks:{color:tC(),font:{size:9},callback:v=>'$'+v.toLocaleString('es-AR')},grid:{color:gC()}}}}
+    });
+  });
+
+  dstr('total');
+  _charts['total']=new Chart(document.getElementById('ch-total').getContext('2d'),{
+    type:'line',
+    data:{labels,datasets:[{label:'Saldo total',
+      data:meses.map(mes=>_store.filter(m=>m.mes===mes).reduce((a,m)=>a+(m.tipo==='ingreso'?m.monto:-m.monto),0)),
+      borderColor:CC.D.line, backgroundColor:CC.D.fill, fill:true, tension:.35, pointRadius:5, pointBackgroundColor:CC.D.line}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:axOpts()}
+  });
+}
+
+/* ── EXPORT ── */
+function exportarExcel(){
+  if(!_store.length){ toast('No hay datos para exportar.','⚠️'); return; }
+  const filas=[['Fecha','Hora','Comisión','Tipo','Concepto','Referencia','Monto','Registrado en','Comprobante img']];
+  _store.forEach(m=>filas.push([
+    m.fecha, m.hora||'—', 'Comisión '+m.com, m.tipo,
+    m.concepto, m.ref, (m.tipo==='egreso'?-1:1)*m.monto,
+    m.registradoEn||'—',
+    m.imgData?'Sí (imagen adjunta)':'—'
+  ]));
+  filas.push([]); filas.push(['RESUMEN POR COMISIÓN']); filas.push(['Comisión','Ingresos','Egresos','Saldo']);
+  ['A','B','C','D'].forEach(c=>{const cm=_store.filter(m=>m.com===c);const ing=cm.filter(m=>m.tipo==='ingreso').reduce((a,m)=>a+m.monto,0);const egr=cm.filter(m=>m.tipo==='egreso').reduce((a,m)=>a+m.monto,0);filas.push(['Comisión '+c,ing,egr,ing-egr]);});
+  const wb=XLSX.utils.book_new();
+  const ws=XLSX.utils.aoa_to_sheet(filas);
+  ws['!cols']=[{wch:12},{wch:10},{wch:12},{wch:10},{wch:30},{wch:18},{wch:14},{wch:26},{wch:22}];
+  XLSX.utils.book_append_sheet(wb,ws,'Movimientos');
+  XLSX.writeFile(wb,'comisiones_contable.xlsx');
+  toast('Excel exportado','📥');
+}
+
+/* ── SHARE ── */
+function abrirShare(){
+  const url=`${window.location.href.split('#')[0]}#${_dbKey}`;
+  document.getElementById('share-url-box').textContent=url;
+  document.getElementById('modal-share').classList.add('open');
+}
+function copiarLink(){
+  const url=`${window.location.href.split('#')[0]}#${_dbKey}`;
+  navigator.clipboard.writeText(url).then(()=>{
+    toast('Link copiado al portapapeles','🔗');
+    document.getElementById('modal-share').classList.remove('open');
+  }).catch(()=>alert('Link: '+url));
+}
+
+document.querySelectorAll('.modal-bg').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)cerrarModal();}));
+
+/* ── INIT ── */
+async function init(){
+  _dbKey = getDbKey();
+  window.location.hash = _dbKey;
+  setStatus(false,'Conectando...');
+  await sync();
+  _polling = setInterval(sync, 8000);
+}
+
+init();
+</script>
+</body>
+</html>
